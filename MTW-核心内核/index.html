@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MTW 核心内核</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d;
+    --fg: #c9d1d9; --dim: #8b949e; --ok: #7ee787; --blue: #79c0ff; --amber: #f0883e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--fg);
+    font: 14px/1.6 "Cascadia Mono", Consolas, "Sarasa Mono SC", monospace;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .5px; }
+  h1 span { color: var(--ok); }
+  .sub { color: var(--dim); margin-bottom: 24px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 14px; min-width: 120px;
+  }
+  .stat b { display: block; font-size: 20px; color: var(--blue); font-weight: 600; }
+  .stat i { font-style: normal; color: var(--dim); font-size: 12px; }
+  .cols { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .card > header {
+    padding: 8px 12px; border-bottom: 1px solid var(--line);
+    color: var(--dim); font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+  }
+  #mods { padding: 6px; }
+  .mod {
+    padding: 5px 8px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between;
+  }
+  .mod:hover { background: #1f2630; }
+  .mod.on { background: #1f6feb33; color: var(--blue); }
+  .mod em { font-style: normal; color: var(--dim); font-size: 12px; }
+  #exports { padding: 8px 12px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; min-height: 34px; }
+  #exports b { color: var(--ok); font-weight: 400; }
+  pre {
+    margin: 0; padding: 12px 14px; overflow: auto; max-height: 620px;
+    font: inherit; font-size: 12.5px; line-height: 1.55; white-space: pre;
+  }
+  pre::selection { background: #1f6feb; }
+  button {
+    background: #21262d; color: var(--fg); border: 1px solid var(--line); border-radius: 6px;
+    padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  button:hover { border-color: var(--ok); color: var(--ok); }
+  .foot { margin-top: 20px; color: var(--dim); font-size: 12px; }
+  .foot a { color: var(--blue); }
+
+  /* ---------- 打印 / 存成 PDF ---------- */
+  @media print {
+    :root {
+      --bg: #fff; --panel: #fff; --line: #b0b0b0;
+      --fg: #000; --dim: #555; --ok: #0a6b1e; --blue: #123a80;
+    }
+    body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; }
+    .wrap { max-width: none; }
+    h1 { font-size: 16pt; }
+    .sub { color: #333; margin-bottom: 12px; }
+    .stats { gap: 6px; margin-bottom: 12px; }
+    .stat { min-width: 0; padding: 6px 10px; border-color: #999; }
+    .stat b { font-size: 13pt; }
+    .stat i { font-size: 8.5pt; }
+    /* 屏幕上是两栏，纸上必须单栏，否则右栏被裁掉 */
+    .cols { display: block; }
+    .card { border: 1px solid #999; margin-bottom: 10px; break-inside: avoid; }
+    .card > header { border-color: #999; color: #333; }
+    #mods { column-count: 2; column-gap: 18px; }
+    .mod { cursor: default; }
+    .mod:hover { background: none; }
+    .mod.on { background: none; color: #000; }
+    #exports { border-color: #999; color: #333; }
+    button { display: none; }
+    /* 推演输出不换行会被裁，纸上要 wrap */
+    pre {
+      max-height: none; overflow: visible; white-space: pre-wrap;
+      word-break: break-word; font-size: 8.5pt; line-height: 1.45;
+    }
+    .foot { color: #333; }
+    a { color: #000; }
+    @page { margin: 12mm 10mm; }
+  }</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MTW <span>核心内核</span> <button id="print" style="vertical-align:middle;margin-left:10px">存成 PDF</button></h1>
+  <div class="sub">无全局 · 无 DOM · 无副作用 · 随机数注入 —— 可平移 C++，也可直接搬进 Web Worker</div>
+
+  <div class="stats">
+    <div class="stat"><b id="nMod">-</b><i>内核模块</i></div>
+    <div class="stat"><b id="nExp">-</b><i>导出函数</i></div>
+    <div class="stat"><b>139</b><i>单元断言</i></div>
+    <div class="stat"><b>6038</b><i>等价性对比</i></div>
+    <div class="stat"><b>2100</b><i>接线对账</i></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <header><span>模块</span><span id="modCount"></span></header>
+      <div id="mods"></div>
+      <div id="exports">点一个模块看它导出了什么</div>
+    </div>
+
+    <div class="card">
+      <header>
+        <span>无头推演（固定种子，输出每次一致）</span>
+        <button id="rerun">重跑</button>
+      </header>
+      <pre id="out">运行中…</pre>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>这里只有引擎，没有画面。</b>要玩带棋子/武器/战场的完整游戏 → 桌面上的 <code>MTW-作战平台</code>，双击它的 <code>启动.bat</code>。<br>
+    同一份 <code>demo/sim.js</code> 既跑 <code>node demo/sim.js</code>，也跑这个页面。<br>
+    命令行验证：<code>npm test</code> · <code>npm run equiv</code> · <code>npm run equiv:wiring</code>
+  </div>
+</div>
+
+<!-- ============ 内核（顺序有依赖：types → hexgeo → …） ============ -->
+<script src="js/kernel/types.js"></script>
+<script src="js/kernel/hexgeo.js"></script>
+<script src="js/kernel/armor.js"></script>
+<script src="js/kernel/los.js"></script>
+<script src="js/kernel/pathfind.js"></script>
+<script src="js/kernel/movecost.js"></script>
+<script src="js/kernel/gunnery.js"></script>
+<script src="js/kernel/spotting.js"></script>
+<script src="js/kernel/missile.js"></script>
+<script src="js/kernel/area-fire.js"></script>
+<script src="js/kernel/engineer.js"></script>
+<script src="js/kernel/terrain.js"></script>
+<script src="js/kernel/ballistics.js"></script>
+<script src="js/kernel/elevation.js"></script>
+<!-- ============ 适配层 ============ -->
+<script src="js/adapters/bridge.js"></script>
+<script src="js/adapters/game.js"></script>
+<!-- ============ 推演 ============ -->
+<script src="demo/sim.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.MTW_KERNEL || {};
+  var names = Object.keys(M).sort();
+  var total = 0;
+  names.forEach(function (n) { total += Object.keys(M[n]).length; });
+
+  document.getElementById('nMod').textContent = names.length;
+  document.getElementById('nExp').textContent = total;
+  document.getElementById('modCount').textContent = names.length + ' 个';
+
+  var box = document.getElementById('mods');
+  var expBox = document.getElementById('exports');
+  names.forEach(function (n) {
+    var keys = Object.keys(M[n]);
+    var row = document.createElement('div');
+    row.className = 'mod';
+    row.innerHTML = '<span>' + n + '.js</span><em>' + keys.length + '</em>';
+    row.onclick = function () {
+      Array.prototype.forEach.call(box.children, function (el) { el.className = 'mod'; });
+      row.className = 'mod on';
+      expBox.innerHTML = '<b>' + n + '</b>：' + keys.join(' · ');
+    };
+    box.appendChild(row);
+  });
+
+  var out = document.getElementById('out');
+  function render() {
+    try {
+      out.textContent = window.MTW_DEMO.run().join('\n');
+    } catch (e) {
+      out.textContent = '运行失败：' + e.message + '\n\n' + (e.stack || '');
+    }
+  }
+  document.getElementById('rerun').onclick = render;
+  document.getElementById('print').onclick = function () { window.print(); };
+  render();
+})();
+</script>
+</body>
+</html>

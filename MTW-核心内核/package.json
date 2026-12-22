@@ -1,0 +1,23 @@
+{
+  "name": "mtw-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MTW 核心机制层：无全局 / 无 DOM / 无副作用 / 随机数注入，可平移 C++ 或搬进 Web Worker",
+  "main": "js/kernel/armor.js",
+  "scripts": {
+    "test": "node tools/verify.js && node tools/equivalence.js && node tools/equivalence-spotting.js && node tools/equivalence-salvo.js && node tools/equivalence-world.js && node tools/check-layers.js && node tools/check-browser.js && node tools/check-dupes.js",
+    "verify": "node tools/verify.js",
+    "equiv": "node tools/equivalence.js",
+    "equiv:ew": "node tools/equivalence-spotting.js",
+    "equiv:salvo": "node tools/equivalence-salvo.js",
+    "equiv:world": "node tools/equivalence-world.js",
+    "equiv:wiring": "node tools/equivalence-wiring.js",
+    "patch:game": "node tools/patch-game.js",
+    "layers": "node tools/check-layers.js",
+    "browser": "node tools/check-browser.js",
+    "dupes": "node tools/check-dupes.js",
+    "demo": "node demo/sim.js"
+  },
+  "keywords": ["hex", "wargame", "ballistics", "los", "astar", "pure"],
+  "license": "AGPL-3.0"
+}

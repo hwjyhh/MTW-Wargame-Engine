@@ -1,0 +1,18 @@
+{
+ "file": "huailai_shade.png",
+ "w": 512,
+ "h": 512,
+ "cols": 100,
+ "rows": 100,
+ "hexM": 100,
+ "minH": 471,
+ "maxH": 742,
+ "bbox": [
+  115.52106,
+  40.30508,
+  115.63894,
+  40.39492
+ ],
+ "kind": "hillshade",
+ "source": "srtm_60_04_afsim.tif"
+}

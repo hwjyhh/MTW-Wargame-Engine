@@ -1,0 +1,314 @@
+/* ============================================================
+ * css/theme.css — MTSE 联合战术演训系统
+ * 设计令牌 / 基础重置 / 通用控件
+ * 基调：深海军墨 + 冷青信号色 + 琥珀告警色，战术终端质感
+ * ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* 底色层级 */
+  --bg-0: #060b0f;
+  --bg-1: #0a1218;
+  --bg-2: #0e1a21;
+  --bg-3: #14242d;
+  --bg-4: #1a2f3a;
+
+  /* 主色 / 状态色 */
+  --accent: #62c8d4;
+  --accent-2: #e0a956;
+  --bg-hi: #2c8b98;
+  --bg-hi-soft: rgba(98, 200, 212, .13);
+
+  --fg-0: #c6d5dc;
+  --fg-1: #eef6f8;
+  --fg-mute: #8fa4ae;
+  --fg-dim: #5d727d;
+
+  --good: #63c98f;
+  --warn: #e0a956;
+  --bad: #e07367;
+  --purple: #b99ad6;
+  --orange: #e39a5c;
+  --blue: #76b9e6;
+  --red: #e07367;
+  --gold: #e0a956;
+  --pink: #d98ab0;
+  --green: #7fd6a4;
+
+  /* 线 / 面 */
+  --line-0: #122029;
+  --line-1: #1d2f39;
+  --line-2: #2b4553;
+  --line-hi: rgba(98, 200, 212, .45);
+  --grid-line: rgba(98, 200, 212, .035);
+
+  /* 字体 */
+  --font-ui: "Bahnschrift", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+
+  /* 阴影 / 圆角 */
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, .45);
+  --shadow-2: 0 18px 48px rgba(0, 0, 0, .62);
+  --r-1: 2px;
+  --r-2: 3px;
+
+  /* 阵营 */
+  --side-blue: #76b9e6;
+  --side-red: #e07367;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-0);
+  background:
+    radial-gradient(1100px 520px at 16% -8%, rgba(98, 200, 212, .07), transparent 62%),
+    radial-gradient(900px 480px at 102% 108%, rgba(224, 169, 86, .055), transparent 60%),
+    var(--bg-0);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 极细的工程网格底纹，只出现在外壳空白处 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 78%);
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---------- 选区 / 滚动条 ---------- */
+::selection {
+  background: rgba(98, 200, 212, .3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #20343f;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #35525f;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------- 按钮 ---------- */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  min-height: 25px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--fg-0);
+  background: linear-gradient(180deg, #11202a, #0c171e);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s, box-shadow .15s, transform .08s;
+}
+button:hover {
+  color: var(--fg-1);
+  border-color: var(--line-hi);
+  background: linear-gradient(180deg, #162a35, #0f1e27);
+  box-shadow: 0 0 0 1px rgba(98, 200, 212, .08), 0 4px 14px rgba(0, 0, 0, .25);
+}
+button:active {
+  transform: translateY(1px);
+}
+button.active,
+button.on {
+  color: #f2fdfe;
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(98, 200, 212, .22), rgba(98, 200, 212, .07));
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 14px rgba(98, 200, 212, .1);
+}
+button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+button.sm {
+  min-height: 21px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 输入控件 ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 24px;
+  padding: 3px 7px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--fg-0);
+  background: #081016;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--line-2);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(98, 200, 212, .12);
+}
+select {
+  cursor: pointer;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 13px;
+  height: 13px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+input[type="range"] {
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  letter-spacing: .03em;
+  color: var(--fg-mute);
+}
+
+/* ---------- 文本工具 ---------- */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.caps {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.hint {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--fg-dim);
+}
+.dim { color: var(--fg-dim); }
+.mute { color: var(--fg-mute); }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.bad { color: var(--bad); }
+
+.kbd {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 15px;
+  text-align: center;
+  color: var(--fg-0);
+  background: #0b161d;
+  border: 1px solid var(--line-2);
+  border-bottom-color: #0a1218;
+  border-radius: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  margin: 1px;
+  font-size: 9.5px;
+  color: var(--fg-mute);
+  background: #0c171e;
+  border: 1px solid var(--line-1);
+  border-radius: 2px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  color: var(--fg-mute);
+  background: #0c171e;
+  border: 1px solid var(--line-1);
+  border-radius: 2px;
+}
+.tag.US { color: var(--blue); border-color: rgba(118, 185, 230, .35); background: rgba(118, 185, 230, .08); }
+.tag.CN { color: var(--red); border-color: rgba(224, 115, 103, .35); background: rgba(224, 115, 103, .08); }
+.tag.RU { color: var(--green); border-color: rgba(127, 214, 164, .35); background: rgba(127, 214, 164, .08); }
+.tag.N  { color: #9aa8ae; border-color: #2b3a42; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line-0);
+}
+
+[hidden] { display: none !important; }

@@ -1,0 +1,18 @@
+{
+ "file": "juyongguan_shade.png",
+ "w": 512,
+ "h": 512,
+ "cols": 100,
+ "rows": 100,
+ "hexM": 100,
+ "minH": 118,
+ "maxH": 1041,
+ "bbox": [
+  116.01112,
+  40.24508,
+  116.12888,
+  40.33492
+ ],
+ "kind": "hillshade",
+ "source": "srtm_60_04_afsim.tif"
+}

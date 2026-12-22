@@ -1,0 +1,18 @@
+{
+ "file": "beijing_plain_shade.png",
+ "w": 512,
+ "h": 512,
+ "cols": 100,
+ "rows": 100,
+ "hexM": 100,
+ "minH": 37,
+ "maxH": 81,
+ "bbox": [
+  116.2415,
+  39.80508,
+  116.3585,
+  39.89492
+ ],
+ "kind": "hillshade",
+ "source": "srtm_60_05_afsim.tif"
+}

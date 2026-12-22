@@ -1,0 +1,15 @@
+{
+  "name": "one-gun-one-tank",
+  "note": "最小场景：1 门 M109A7 对 1 个静止目标连续射击，观察命中与压制",
+  "weather": "clear",
+  "duration": 300,
+  "dt": 1,
+  "sup": { "max": 20, "halfLife": 90 },
+  "units": [
+    { "id": "us1", "side": 0, "type": "us_m109a7", "c": 5, "r": 5 },
+    { "id": "ru1", "side": 1, "type": "ru_t72m", "c": 15, "r": 5 }
+  ],
+  "fires": [
+    { "shooter": "us1", "target": "ru1", "weaponType": "howitzer", "interval": 10, "until": 299 }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "runs": 5,
+ "weather": "clear",
+ "attenuation": false,
+ "tickSeconds": 30,
+ "summary": {
+  "seenBlue": 19,
+  "seenRed": 19,
+  "killsBlue": 28,
+  "killsRed": 0,
+  "ticks": 15,
+  "blueFirst": 0
+ },
+ "rows": [
+  {
+   "seed": 3001,
+   "firstSeenB": {
+    "tick": 1,
+    "dist": 19
+   },
+   "firstSeenR": {
+    "tick": 1,
+    "dist": 19
+   },
+   "killsB": 28,
+   "killsR": 0,
+   "ticks": 16,
+   "blueFirst": false
+  },
+  {
+   "seed": 3002,
+   "firstSeenB": {
+    "tick": 1,
+    "dist": 19
+   },
+   "firstSeenR": {
+    "tick": 1,
+    "dist": 19
+   },
+   "killsB": 28,
+   "killsR": 0,
+   "ticks": 14,
+   "blueFirst": false
+  },
+  {
+   "seed": 3003,
+   "firstSeenB": {
+    "tick": 1,
+    "dist": 19
+   },
+   "firstSeenR": {
+    "tick": 1,
+    "dist": 19
+   },
+   "killsB": 28,
+   "killsR": 0,
+   "ticks": 16,
+   "blueFirst": false
+  },
+  {
+   "seed": 3004,
+   "firstSeenB": {
+    "tick": 1,
+    "dist": 19
+   },
+   "firstSeenR": {
+    "tick": 1,
+    "dist": 19
+   },
+   "killsB": 28,
+   "killsR": 0,
+   "ticks": 15,
+   "blueFirst": false
+  },
+  {
+   "seed": 3005,
+   "firstSeenB": {
+    "tick": 1,
+    "dist": 19
+   },
+   "firstSeenR": {
+    "tick": 1,
+    "dist": 19
+   },
+   "killsB": 28,
+   "killsR": 0,
+   "ticks": 14,
+   "blueFirst": false
+  }
+ ]
+}

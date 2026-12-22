@@ -1,0 +1,220 @@
+/* ============================================================
+ * css/hud.css — 地图 HUD
+ * 战场角落信息、罗盘、比例尺、坐标读数、取景框
+ * ============================================================ */
+
+#mapHud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud {
+  position: absolute;
+  color: var(--fg-1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+
+.hud-k {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: .18em;
+  color: rgba(143, 164, 174, .8);
+  white-space: nowrap;
+}
+
+/* ---------- 左上：战区 / 坐标 ---------- */
+.hud-tl {
+  top: 14px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 196px;
+  padding: 8px 11px 8px 12px;
+  background: linear-gradient(100deg, rgba(7, 14, 19, .86), rgba(7, 14, 19, .38));
+  border-left: 2px solid var(--accent);
+  backdrop-filter: blur(7px);
+}
+.hud-tl::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+  opacity: .45;
+}
+.hud-ao {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--fg-1);
+}
+.hud-ao #hudAoMeta {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--fg-dim);
+}
+.hud-grid {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+.hud-terr {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .04em;
+  color: var(--fg-mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 右上：罗盘 ---------- */
+.hud-tr {
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: rgba(7, 14, 19, .55);
+  border: 1px solid rgba(98, 200, 212, .14);
+  backdrop-filter: blur(7px);
+}
+.compass {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
+}
+.compass svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+.compass .c-n {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--accent);
+  transform: translateX(-50%);
+}
+.compass-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.compass-meta b {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.compass-meta span {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: .14em;
+  color: var(--fg-dim);
+}
+
+/* ---------- 左下：比例尺 ---------- */
+.hud-bl {
+  bottom: 14px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  background: rgba(7, 14, 19, .55);
+  border: 1px solid rgba(98, 200, 212, .12);
+  backdrop-filter: blur(6px);
+}
+.scalebar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.sb-track {
+  position: relative;
+  display: block;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-top: 0;
+  transition: width .25s ease;
+  background:
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 25%);
+  background-size: 100% 100%;
+  opacity: .9;
+}
+.sb-track::before,
+.sb-track::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 5px;
+  background: var(--accent);
+}
+.sb-track::before { left: -1px; }
+.sb-track::after { right: -1px; }
+.sb-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+
+/* ---------- 取景框四角 ---------- */
+.hud-frame {
+  position: absolute;
+  inset: 10px;
+  z-index: 18;
+  pointer-events: none;
+}
+.hud-frame i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(98, 200, 212, .34);
+}
+.hud-frame i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.hud-frame i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.hud-frame i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.hud-frame i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+
+/* ---------- 状态栏 OPS 事件配色 ---------- */
+#stTicker.lg-hit    { color: #f08a7e; }
+#stTicker.lg-ok     { color: var(--good); }
+#stTicker.lg-info   { color: var(--accent); }
+#stTicker.lg-ew     { color: var(--accent-2); }
+#stTicker.lg-sys    { color: var(--fg-mute); }
+#stTicker.lg-aps    { color: var(--purple); }
+#stTicker.lg-ranged { color: #ffb067; }
+#stTicker.lg-comm   { color: var(--blue); }
+#stTicker.lg-crypto { color: var(--orange); }
+
+/* ---------- 页面差异 ---------- */
+body[data-page="edit"] #hudGrid,
+body[data-page="edit"] .hud-terr { display: none; }
+body[data-page="edit"] .hud-bl { opacity: .5; }
+
+@media (max-width: 1180px) {
+  .hud-tr { display: none; }
+}
+@media (max-height: 720px) {
+  .hud-tl { top: 10px; padding: 6px 9px; }
+  .hud-bl { bottom: 10px; }
+}

@@ -1,0 +1,649 @@
+/* ============================================================
+ * css/shell.css — 五页外壳 / 功能栏 / 单面板 dock
+ * 页面：编辑器 · 作战推演 · 沙盒（AI 指挥 / 复盘 / 手册在功能栏）
+ * ============================================================ */
+
+/* ---------- 页面切换 ---------- */
+.pages {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  background: #071016;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+.pages button {
+  position: relative;
+  min-height: 0;
+  padding: 0 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--fg-mute);
+  background: none;
+  border: 0;
+  border-radius: 1px;
+}
+.pages button:hover {
+  color: var(--fg-1);
+  background: #0e1d25;
+  border-color: transparent;
+  box-shadow: none;
+}
+.pages button.on {
+  color: #fff;
+  background: rgba(98, 200, 212, .11);
+  border: 0;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.pages button.on::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  left: 8px;
+  height: 1px;
+  background: var(--accent);
+  opacity: .4;
+}
+
+/* 编辑器专用按钮：统一由功能栏承担 */
+.editor-only { display: none !important; }
+
+/* ---------- 功能栏 ---------- */
+#rail {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  padding: 10px 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #0a131a, #081016);
+  border-right: 1px solid var(--line-1);
+}
+#rail::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: -1px;
+  width: 1px;
+  height: 46px;
+  background: var(--accent);
+  opacity: .35;
+}
+.rail-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 9px 2px 7px;
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  color: var(--fg-mute);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-1);
+}
+.rail-btn i {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  filter: grayscale(1) brightness(1.35) contrast(.9);
+  opacity: .72;
+}
+.rail-btn:hover {
+  color: var(--fg-0);
+  background: rgba(98, 200, 212, .05);
+  border-color: var(--line-1);
+  box-shadow: none;
+}
+.rail-btn.on {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(98, 200, 212, .16), rgba(98, 200, 212, .015));
+  border-color: var(--line-1);
+  box-shadow: none;
+}
+.rail-btn.on::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: -6px;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+}
+.rail-btn.on i {
+  filter: grayscale(1) brightness(1.6) drop-shadow(0 0 4px rgba(98, 200, 212, .55));
+  opacity: 1;
+}
+
+.rail-sep {
+  flex: 0 0 1px;
+  height: 1px;
+  margin: 5px 2px;
+  background: var(--line-0);
+}
+
+/* ---------- 面板 section ---------- */
+aside > section[data-panel] {
+  display: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+aside > section[data-panel].on { display: flex; }
+
+.phead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 9px;
+  background: linear-gradient(180deg, #0d1a22, #0a141a);
+  border-bottom: 1px solid var(--line-1);
+}
+.phead::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(98, 200, 212, .28), transparent 65%);
+}
+.phead b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: var(--fg-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phead b::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 3px;
+  height: 10px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(98, 200, 212, .6);
+}
+.phead .pclose {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  padding: 0;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--fg-dim);
+  background: transparent;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+.phead .pclose:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: rgba(224, 115, 103, .08);
+}
+
+.pbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 由 chrome.js 从侧栏根节点并回页面内的 Mod 面板 */
+.pbody > .mod-integrated {
+  margin: 0 !important;
+  padding: 10px 0 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-0) !important;
+}
+.pbody > .mod-integrated:first-child {
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+#llmPanel.mod-integrated {
+  padding: 0 !important;
+  border: 0 !important;
+}
+#combatStatsPanel.mod-integrated {
+  margin-top: 8px !important;
+}
+#combatStatsPanel span[style*="58a6ff"] { color: var(--side-blue) !important; }
+#combatStatsPanel span[style*="f85149"] { color: var(--side-red) !important; }
+
+/* 顶栏只保留新建/保存/读取；战术手册入口在作战推演与沙盒的功能栏 */
+#btnTacticalManual { display: none !important; }
+
+/* 信息页四个开关排成 2×2，避免在 263px 侧栏里挤成一条 */
+#c4iBtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+#c4iBtns .sm { width: 100%; }
+
+#btnModManager {
+  width: 100% !important;
+  margin-top: 8px;
+  background: var(--bg-2) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--fg-0) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .06em;
+}
+
+/* 日志页：让日志框吃满剩余高度，内部滚动 */
+#left section[data-panel="log"] .pbody {
+  display: flex;
+  flex-direction: column;
+}
+#left section[data-panel="log"] .pbody > .panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+#left section[data-panel="log"] #logbox {
+  height: auto;
+  min-height: 160px;
+}
+
+/* ---------- 面板内表格 ---------- */
+.domTbl {
+  width: 100%;
+  margin-top: 5px;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.domTbl th,
+.domTbl td {
+  padding: 3px 5px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-0);
+}
+.domTbl th {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--fg-dim);
+  background: #081016;
+}
+.domTbl tr:hover td { background: rgba(98, 200, 212, .035); }
+.domTbl td.n { text-align: right; }
+.domTbl tr.off { opacity: .38; }
+.domTbl tr.hi td { color: var(--good); }
+
+/* ---------- 标签 ---------- */
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+.tag.good { color: var(--good); border-color: rgba(99, 201, 143, .35); }
+.tag.warn { color: var(--warn); border-color: rgba(224, 169, 86, .35); }
+.tag.bad  { color: var(--bad);  border-color: rgba(224, 115, 103, .35); }
+
+/* ---------- 页面差异 ---------- */
+body[data-page="edit"] #sideBanner,
+body[data-page="edit"] #rangedHint,
+body[data-page="edit"] #engineerHint,
+body[data-page="edit"] #ewHint,
+body[data-page="edit"] #floatTools { display: none !important; }
+
+/* 电子战/雷达浮窗只在战斗与沙盒里出现 */
+body[data-page="edit"] #ewConsole,
+body[data-page="edit"] #radarPanel,
+body[data-page="edit"] #sitPanel,
+body[data-page="ai"] #ewConsole,
+body[data-page="ai"] #radarPanel,
+body[data-page="ai"] #sitPanel,
+body[data-page="replay"] #ewConsole,
+body[data-page="replay"] #radarPanel,
+body[data-page="replay"] #sitPanel { display: none !important; }
+
+/* AI 页是纯指挥页，不显示交战横幅与自动攻击开关 */
+body[data-page="ai"] #sideBanner,
+body[data-page="ai"] #rangedHint,
+body[data-page="ai"] #engineerHint,
+body[data-page="ai"] #ewHint { display: none !important; }
+body[data-page="edit"] #btnAutoAttack,
+body[data-page="ai"] #btnAutoAttack,
+body[data-page="replay"] #btnAutoAttack { display: none !important; }
+
+body[data-page="sandbox"] #sideBanner::after {
+  content: " · 沙盒编辑器（独立存档）";
+  opacity: .65;
+}
+
+body[data-page="edit"] #btnEnd,
+body[data-page="edit"] .kbd-pop { display: none !important; }
+
+/* ---------- 小节 ---------- */
+.subHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--line-0);
+}
+.subHead b {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--fg-mute);
+}
+
+.flagGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  margin-top: 2px;
+}
+.flagRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--fg-mute);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.flagRow input { flex: 0 0 auto; }
+.flagRow:hover { color: var(--fg-0); }
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.btnRow .sm { flex: 1 1 auto; }
+.modeRow { display: flex; gap: 4px; margin: 6px 0; }
+.modeRow button { flex: 1; }
+
+/* 重复入口一律隐藏（功能由功能栏承接） */
+#floatTools,
+#btnSyntheticBtn,
+#btnUltimateEditor { display: none !important; }
+
+section[data-panel="c4i"] #ewConsole,
+section[data-panel="c4i"] #radarPanel,
+section[data-panel="c4i"] #sitPanel { border: 0 !important; }
+
+/* 电子战控制台整体放进右侧面板；四个子系统不再挤左侧信息栏 */
+#pn_c4i #ewConsole.ew-integrated,
+#pn_ew #ewConsole.ew-integrated {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  width: auto !important;
+  max-height: 430px !important;
+  margin: 0 !important;
+  border: 1px solid var(--line-1) !important;
+  border-radius: var(--r-1) !important;
+}
+#pn_c4i #ewConsole.ew-integrated.collapsed,
+#pn_ew #ewConsole.ew-integrated.collapsed { width: auto !important; }
+#pn_c4i #ewConsole.ew-integrated #ewConsoleHeader,
+#pn_ew #ewConsole.ew-integrated #ewConsoleHeader { border-radius: var(--r-1) var(--r-1) 0 0; }
+#pn_c4i #ewConsole.ew-integrated #ewConsoleBody,
+#pn_ew #ewConsole.ew-integrated #ewConsoleBody { max-height: 374px; }
+
+#cuTestUndo:disabled,
+#cuTestClear:disabled { opacity: .34; cursor: not-allowed; }
+
+/* ---------- 装甲机制面板压缩 ---------- */
+#armorCfgPanel {
+  max-height: none !important;
+  font-size: 10px;
+  line-height: 1.5;
+}
+#armorCfgPanel * {
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+#armorCfgPanel input[type="checkbox"] { width: 11px; height: 11px; }
+#armorCfgPanel h3 { margin: 4px 0 2px !important; font-size: 11px !important; }
+#armorCfgPanel button { padding: 2px 6px !important; font-size: 10px !important; }
+
+/* ---------- 地形编辑器 ---------- */
+#pn_terrain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.te-live {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.te-live span { display: flex; align-items: center; gap: 6px; }
+.te-live i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(98, 200, 212, .7);
+  animation: tePulse 1.6s ease-in-out infinite;
+}
+@keyframes tePulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+.te-live b {
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
+.te-sec {
+  margin-top: 3px;
+  font-size: 8.5px;
+  letter-spacing: .18em;
+  color: var(--fg-dim);
+  text-transform: uppercase;
+}
+.te-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.te-grid.three { grid-template-columns: repeat(3, 1fr); }
+.te-grid .sm {
+  width: 100%;
+  height: 25px;
+  padding: 0 4px;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.te-brush {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0;
+}
+.te-brush label,
+.te-val label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--fg-mute);
+}
+.te-brush b,
+.te-val b { color: var(--accent); font-weight: 500; }
+.te-val { display: flex; flex-direction: column; gap: 4px; }
+.te-val select { width: 100%; height: 25px; padding: 0 6px; font-size: 10px; }
+.te-name { display: inline-flex; align-items: center; gap: 6px; }
+.te-name b { color: var(--fg-0); font-weight: 400; }
+.te-palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.te-pal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: rgba(255,255,255,.025);
+  color: var(--fg-mute);
+  font-size: 9px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  text-align: left;
+}
+.te-pal i {
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.te-pal span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.te-pal:hover { color: var(--fg-0); border-color: var(--line-2); }
+.te-pal.on {
+  color: var(--accent);
+  border-color: rgba(98,200,212,.45);
+  background: rgba(98,200,212,.08);
+}
+.te-swatch {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: #94a06a;
+  vertical-align: middle;
+}
+.te-actions { display: flex; gap: 4px; }
+.te-actions .sm { flex: 1; height: 25px; padding: 0 4px; font-size: 9.5px; }
+.te-coord {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--fg-dim);
+}
+.te-coord b { color: var(--fg-0); font-weight: 400; letter-spacing: .1em; }
+.te-hint {
+  font-size: 8.5px;
+  line-height: 1.65;
+  color: var(--fg-dim);
+  letter-spacing: .03em;
+}
+
+/* 地图上的透明绘制层：只覆盖战场，不挡左右栏 */
+#teLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+#teCanvas { display: block; width: 100%; height: 100%; }
+body.terrain-editing #teLayer { display: block; }
+/* ---------- 普通放置模式浮动工具条（不是棋子编辑器） ---------- */
+#placeBar {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  background: rgba(8, 14, 20, .96);
+  border: 1px solid rgba(121, 192, 255, .32);
+  border-radius: 6px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .55);
+  color: var(--fg, #c9d1d9);
+  font-size: 11px;
+  white-space: nowrap;
+}
+#placeBar.on { display: flex; }
+#placeBar b { color: #79c0ff; letter-spacing: .08em; }
+#placeBar #placeBarCount { color: var(--fg-mute, #8b949e); }
+#placeBar button { height: 24px; padding: 0 7px; font-size: 10px; }
+#placeBar button:disabled { opacity: .35; cursor: not-allowed; }
+
+.place-ctl {
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--line-1);
+}
+.place-ctl > button { width: 100%; margin-bottom: 4px; }
+.place-ctl .hint { line-height: 1.45; }
+
+/* ---------- WE-GO 实时：阶段控制面板 ---------- */
+body[data-page="wego"] #btnEnd { display: none !important; }
+
+.wego-panel { display: flex; flex-direction: column; gap: 7px; }
+.wego-head {
+  display: flex; align-items: center; gap: 7px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line-1);
+}
+.wego-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 42px; height: 20px; padding: 0 7px;
+  border: 1px solid rgba(121,192,255,.45); border-radius: 3px;
+  color: #79c0ff; font-size: 10px; letter-spacing: .12em;
+  background: rgba(121,192,255,.08);
+}
+.wego-badge.phase-executing { color: #ffcf6b; border-color: rgba(255,207,107,.55); background: rgba(255,207,107,.09); }
+.wego-badge.phase-paused { color: #d4a5ff; border-color: rgba(212,165,255,.5); background: rgba(212,165,255,.08); }
+.wego-badge.phase-ended { color: #ff7b72; border-color: rgba(255,123,114,.5); background: rgba(255,123,114,.08); }
+.wego-round { color: var(--fg-mute); font-size: 10px; }
+.wego-round b { color: var(--fg-0); font-weight: 500; }
+.wego-clock { margin-left: auto; color: var(--fg-dim); font-size: 10px; font-variant-numeric: tabular-nums; }
+.wego-progress { height: 4px; overflow: hidden; background: #0c171d; border-radius: 2px; }
+.wego-progress i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #3a8fb7, #79c0ff); transition: width .15s linear; }
+.wego-meta { display: flex; justify-content: space-between; color: var(--fg-dim); font-size: 9.5px; }
+.wego-meta b { color: var(--fg-1); font-weight: 500; }
+.wego-hint { min-height: 30px; line-height: 1.55; }
+.wego-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.wego-actions button { width: 100%; height: 26px; font-size: 10px; }
+.wego-actions button.primary { border-color: rgba(121,192,255,.45); color: #bfe3ff; }
+.wego-actions button:disabled { opacity: .35; cursor: not-allowed; }
+.wego-note {
+  margin-top: 2px; padding-top: 6px; border-top: 1px dashed var(--line-1);
+  color: var(--fg-dim); font-size: 8.5px; line-height: 1.55;
+}
+
+/* 多层编队面板 */
+#pn_formation .fm-toolbar { display: flex; gap: 3px; align-items: center; }
+#pn_formation .fm-toolbar .sm { flex: 1; min-width: 0; padding: 2px 4px; font-size: 10px; }
+#pn_formation .fm-row:hover,
+#pn_formation .fm-unit-row:hover { background: rgba(121,192,255,.07); }
+#pn_formation .fm-caret:hover { color: #79c0ff; }
+#pn_formation .fm-name { cursor: pointer; }
+#pn_formation .fm-code { font-variant-numeric: tabular-nums; }

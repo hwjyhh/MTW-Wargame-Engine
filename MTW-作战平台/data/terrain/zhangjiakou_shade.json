@@ -1,0 +1,18 @@
+{
+ "file": "zhangjiakou_shade.png",
+ "w": 512,
+ "h": 512,
+ "cols": 100,
+ "rows": 100,
+ "hexM": 100,
+ "minH": 923,
+ "maxH": 1794,
+ "bbox": [
+  115.04065,
+  40.77508,
+  115.15935,
+  40.86492
+ ],
+ "kind": "hillshade",
+ "source": "srtm_60_04_afsim.tif"
+}

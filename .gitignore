@@ -147,3 +147,11 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Local assistant memory & generated evaluation outputs
+.dsh-project-memory/
+MTW-作战平台/data/eval/
+MTW-作战平台/data/backup/
+
+# Large 3D model binaries (loaded optionally from MTW-作战平台/assets/models/)
+MTW-作战平台/assets/models/*.glb

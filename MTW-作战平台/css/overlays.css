@@ -1,0 +1,347 @@
+/* ============================================================
+ * css/overlays.css — 战场浮动控制台 / 电子战 / AI 速度 / 选择框
+ * ============================================================ */
+
+/* ---------- 电子战控制台 ---------- */
+#ewConsole {
+  position: absolute;
+  top: 76px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 292px;
+  max-height: calc(100% - 130px);
+  font-size: 11px;
+  background: linear-gradient(180deg, rgba(14, 20, 30, .97), rgba(9, 14, 20, .97));
+  border: 1px solid rgba(185, 154, 214, .32);
+  border-radius: var(--r-1);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(10px);
+  transition: width .2s;
+}
+#ewConsole.collapsed { width: 196px; }
+#ewConsole.collapsed #ewConsoleBody { display: none; }
+#ewConsoleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  cursor: pointer;
+  background: linear-gradient(90deg, rgba(64, 38, 84, .85), rgba(25, 20, 34, .5));
+  border-bottom: 1px solid rgba(185, 154, 214, .26);
+  border-radius: var(--r-1) var(--r-1) 0 0;
+}
+#ewConsole.collapsed #ewConsoleHeader {
+  border-bottom: 0;
+  border-radius: var(--r-1);
+}
+#ewConsoleHeader h3 {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--purple);
+}
+#ewConsoleHeader .toggle {
+  font-size: 10px;
+  color: var(--fg-mute);
+  transition: .2s;
+}
+#ewConsoleBody {
+  flex: 1 1 auto;
+  padding: 7px;
+  overflow-y: auto;
+}
+
+.ew-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 7px;
+}
+.ew-tabs button {
+  min-height: 24px;
+  padding: 3px 2px;
+  font-size: 9.5px;
+  color: var(--fg-mute);
+  background: #0a131a;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+.ew-tabs button:hover { color: var(--fg-0); border-color: rgba(185, 154, 214, .45); }
+.ew-tabs button.on {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(122, 76, 158, .45);
+  border-color: var(--purple);
+  box-shadow: inset 0 -2px 0 var(--purple);
+}
+.ew-pane { display: none; }
+.ew-pane.on { display: block; }
+
+.ew-band-btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin: 4px 0;
+}
+.ew-band-btns button {
+  min-height: 22px;
+  padding: 3px 2px;
+  font-size: 9px;
+  color: var(--fg-mute);
+  background: #0a131a;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+.ew-band-btns button:hover { color: var(--fg-0); border-color: var(--blue); }
+.ew-band-btns button.on {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(118, 185, 230, .22);
+  border-color: var(--blue);
+}
+
+.ew-slider {
+  width: 100%;
+  margin: 3px 0;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+.ew-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 9.5px;
+  color: var(--fg-mute);
+}
+.ew-label span:last-child { color: var(--purple); font-weight: 600; }
+
+.ew-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-top: 7px;
+}
+.ew-actions button {
+  min-height: 28px;
+  padding: 5px 2px;
+  font-size: 9.5px;
+  color: var(--fg-0);
+  background: #0a131a;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+.ew-actions button:hover {
+  color: #fff;
+  background: rgba(90, 54, 118, .45);
+  border-color: var(--purple);
+}
+.ew-actions button:active { transform: scale(.97); }
+
+.ew-target-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin: 4px 0;
+  padding: 6px;
+  font-size: 9.5px;
+  text-align: center;
+  color: var(--fg-dim);
+  background: #070f14;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-1);
+}
+.ew-target-box.set {
+  color: var(--purple);
+  background: rgba(74, 44, 98, .3);
+  border-color: var(--purple);
+  border-style: solid;
+}
+.ew-progress {
+  height: 6px;
+  margin: 4px 0;
+  overflow: hidden;
+  background: #070f14;
+  border: 1px solid var(--line-1);
+}
+.ew-progress > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--bad));
+  transition: width .3s;
+}
+.ew-status-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-size: 9.5px;
+  border-bottom: 1px solid rgba(29, 47, 57, .48);
+}
+.ew-status-row .k { color: var(--fg-mute); }
+.ew-status-row .v { font-weight: 600; color: var(--fg-1); }
+
+/* ---------- 电子战模块未加载时的说明卡片 ---------- */
+.ew-offline {
+  margin: 6px 0;
+  padding: 10px 11px;
+  background: linear-gradient(180deg, rgba(64, 38, 84, .28), rgba(10, 19, 26, .9));
+  border: 1px solid rgba(185, 154, 214, .45);
+  border-left: 3px solid var(--purple);
+  border-radius: var(--r-1);
+}
+.ew-offline-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+.ew-offline-body {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  margin-bottom: 6px;
+}
+.ew-offline-why {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--orange);
+  background: rgba(0, 0, 0, .28);
+  border: 1px dashed rgba(224, 169, 86, .35);
+  border-radius: var(--r-1);
+  padding: 5px 7px;
+  margin-bottom: 8px;
+}
+.ew-offline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.ew-offline-actions button {
+  flex: 1 1 46%;
+  min-height: 26px;
+  padding: 4px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(122, 76, 158, .42);
+  border: 1px solid var(--purple);
+  border-radius: var(--r-1);
+}
+.ew-offline-actions button:hover { background: rgba(122, 76, 158, .62); }
+.ew-offline .hint { font-size: 9px; line-height: 1.5; color: var(--fg-mute); }
+
+.ew-picking { animation: ewPulse 1.2s infinite; }
+@keyframes ewPulse {
+  0%, 100% { box-shadow: 0 16px 42px rgba(0, 0, 0, .6), 0 0 0 0 rgba(185, 154, 214, .7); }
+  50% { box-shadow: 0 16px 42px rgba(0, 0, 0, .6), 0 0 0 6px rgba(185, 154, 214, .0); }
+}
+
+.ewTag {
+  display: inline-flex;
+  padding: 0 5px;
+  margin: 1px;
+  font-size: 8.5px;
+  color: var(--purple);
+  background: rgba(74, 44, 98, .3);
+  border: 1px solid rgba(185, 154, 214, .25);
+  border-radius: var(--r-1);
+}
+.ewBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0;
+  font-size: 9.5px;
+  color: var(--fg-mute);
+}
+.ewBar .bar { flex: 1; margin: 0; }
+
+/* ---------- AI 速度面板 ---------- */
+#aiSpeedPanel {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  z-index: 45;
+  display: none;
+  transform: translateX(-50%);
+}
+#aiSpeedPanel .speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  font-size: 10.5px;
+  color: var(--fg-1);
+  background: rgba(8, 15, 20, .94);
+  border: 1px solid rgba(224, 169, 86, .38);
+  border-radius: var(--r-1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(8px);
+}
+#aiSpeedPanel .speed-title {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--accent-2);
+}
+#aiSpeedPanel select {
+  width: 76px;
+  min-height: 22px;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+/* ---------- 宏观指令 / 战斗群 ---------- */
+#macroPanel .cmd-btn { font-size: 10px; }
+#tfPanel .tf-item {
+  padding: 5px;
+  margin-bottom: 4px;
+  background: #070f14;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+}
+#tfPanel .tf-item.active {
+  background: rgba(224, 169, 86, .08);
+  border-color: var(--accent-2);
+}
+#tfPanel .tf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+#tfPanel .tf-name { color: var(--accent-2); }
+#tfPanel .tf-meta { color: var(--fg-mute); }
+#tfPanel .tf-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 4px;
+}
+#tfPanel .tf-actions button {
+  min-height: 20px;
+  padding: 2px;
+  font-size: 8.5px;
+}
+#tfPanel .tf-actions button.on { background: var(--bg-hi); }
+#tfPanel .tf-actions button.ai-on { background: rgba(122, 76, 158, .5); }
+#tfPanel .tf-actions button.disband { background: rgba(140, 48, 42, .7); }
+
+/* ---------- 雷达面板 ---------- */
+#radarPanel .radar-row { font-size: 9.5px; }
+
+/* ---------- 框选框 ---------- */
+.canvas-selection-box {
+  position: absolute;
+  z-index: 50;
+  background: rgba(224, 169, 86, .08);
+  border: 1px dashed var(--accent-2);
+  box-shadow: inset 0 0 18px rgba(224, 169, 86, .07);
+  pointer-events: none;
+}

@@ -1,0 +1,169 @@
+[
+    {
+        "id":  "radar",
+        "script":  "mods/radar/mod.js",
+        "name":  "雷达与探测",
+        "version":  "1.0.0",
+        "core":  true,
+        "note":  "核心界面：雷达面板/覆盖圈是主 UI 的一部分，不随禁用清单消失"
+    },
+    {
+        "id":  "electronic-warfare",
+        "script":  "mods/electronic-warfare/mod.js",
+        "name":  "电子战",
+        "version":  "1.0.0",
+        "core":  true,
+        "note":  "核心界面：控制台的调频/干扰/破译与密码破译进度属于主 UI，不随禁用清单消失"
+    },
+    {
+        "id":  "armor-mechanics",
+        "script":  "mods/armor-mechanics/mod.js",
+        "name":  "装甲机制开关",
+        "version":  "1.0.0",
+        "note":  "把 M7~M9 全部装甲机制做成 11 个独立开关 + 3 个预设（F8 打开面板）"
+    },
+    {
+        "id":  "real-terrain",
+        "script":  "mods/real-terrain/mod.js",
+        "name":  "真实地形生成（DEM 驱动）",
+        "version":  "1.0.0",
+        "note":  "装了 DEM 时用高程/坡度/坡向决定格子类型，取代随机撒点；无 DEM 自动退回原逻辑"
+    },
+    {
+        "id":  "ukraine-faction",
+        "script":  "mods/ukraine/mod.js",
+        "name":  "丁国阵营",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "africa-faction",
+        "script":  "mods/africa/mod.js",
+        "name":  "非洲阵营",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "advanced-warfare",
+        "script":  "mods/advanced-warfare/mod.js",
+        "name":  "高级战争",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "base-advanced",
+        "script":  "mods/base-advanced/mod.js",
+        "name":  "基地与固定设施扩展",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "true-range",
+        "script":  "mods/true-range/mod.js",
+        "name":  "真实射程标定",
+        "version":  "1.0.1",
+        "note":  "已修：不再 800ms 后偷偷换成 300×200 战略图；标定函数已真正调用"
+    },
+    {
+        "id":  "terrain-enhance",
+        "script":  "mods/terrain-enhance/mod.js",
+        "name":  "地形高精度渲染",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "mod-manager",
+        "script":  "mods/mod-manager完全版/mod.js",
+        "name":  "Mod管理器",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "db-advanced",
+        "script":  "mods/db-advanced/mod.js",
+        "name":  "高级资料库对比",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "tactical-manual",
+        "script":  "mods/tactical-manual/mod.js",
+        "name":  "战术手册面板",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "terrain-editor-patch",
+        "script":  "mods/terrain-editor-patch/mod.js",
+        "name":  "地形编辑器补丁",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "synthetic-battalion",
+        "script":  "mods/battalion/mod.js",
+        "name":  "重中轻合成营编制",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "ai-advanced",
+        "script":  "mods/ai-advanced/mod.js",
+        "name":  "AI 武器使用 + 威胁感知升级",
+        "version":  "1.0.0",
+        "defaultOff":  true,
+        "note":  "替换 runAI：会绕过接敌推进；与 llm-ai 同时开启时由 llm-ai 接管"
+    },
+    {
+        "id":  "replay-tools",
+        "script":  "mods/replay-tools/mod.js",
+        "name":  "战术复盘",
+        "version":  "1.0"
+    },
+    {
+        "id":  "ultimate-upgrade",
+        "script":  "mods/ultimate-upgrade/mod.js",
+        "name":  "终极原版升级",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "hide-radar-visual",
+        "script":  "mods/hide-radar-visual/mod.js",
+        "name":  "雷达圈显示开关",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "unit-deleter",
+        "script":  "mods/unit-deleter/mod.js",
+        "name":  "单位移除工具",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "auto-combat-turning",
+        "script":  "mods/auto-combat-turning/mod.js",
+        "name":  "自动攻击与平滑转向",
+        "version":  "1.0.3"
+    },
+    {
+        "id":  "mission-valley",
+        "script":  "mods/mission-valley/mod.js",
+        "name":  "战役剧本",
+        "version":  "1.0.0",
+        "defaultOff":  true,
+        "note":  "剧本 mod：启用后任意地图都会变成山谷战役，并在第 12 回合强制结束"
+    },
+    {
+        "id":  "save-fix",
+        "script":  "mods/save-fix/mod.js",
+        "name":  "存档读取防崩溃补丁",
+        "version":  "1.1.1"
+    },
+    {
+        "id":  "nato-symbols",
+        "script":  "mods/nato-symbols/mod.js",
+        "name":  "制式符号贴图",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "situation-awareness",
+        "script":  "mods/situation-awareness/mod.js",
+        "name":  "全局态势感知",
+        "version":  "1.0.0"
+    },
+    {
+        "id":  "llm-ai",
+        "script":  "mods/llm-ai/mod.js",
+        "name":  "大模型指挥官（自然语言）",
+        "version":  "2.0.0"
+    }
+]

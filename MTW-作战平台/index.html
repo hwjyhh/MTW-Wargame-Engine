@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>现代战术兵棋 MTSE v7.0 — 联合战术演训系统</title>
+<script>
+/* 一次性迁移旧品牌 localStorage（LLM 配置、Mod 开关等），页面逻辑只读写 mtse_* */
+(function () {
+  try {
+    var oldPrefix = 'mtw_', newPrefix = 'mtse_';
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf(oldPrefix) !== 0) continue;
+      var nk = newPrefix + k.slice(oldPrefix.length);
+      if (localStorage.getItem(nk) === null) {
+        localStorage.setItem(nk, localStorage.getItem(k));
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060b0f'/%3E%3Cpath d='M16 5l9 4v7c0 5-4 8-9 10-5-2-9-5-9-10V9z' fill='none' stroke='%2362c8d4' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%23e0a956'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/three.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js"}}
+</script>
+</head>
+<body data-page="battle">
+<script>
+/* 本地双击打开（file://）时 mod 无法通过 fetch 加载，给出明确提示 */
+(function () {
+  if (location.protocol !== 'file:') return;
+  document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;padding:8px 12px;' +
+      'background:#8b1d1d;color:#fff;font:13px/1.5 system-ui,sans-serif;text-align:center;';
+    bar.textContent = '⚠ 当前以 file:// 打开：mod（含雷达/电子战/大模型指挥官）不会加载。请双击「启动.bat」后用 http://localhost:8000 打开。';
+    document.body.appendChild(bar);
+  });
+})();
+</script>
+
+<div id="app">
+
+  <!-- ================= 系统栏 ================= -->
+  <header id="sysbar">
+    <div class="sys-brand">
+      <span class="sys-emblem" aria-hidden="true">
+        <svg viewBox="0 0 20 22" fill="none">
+          <path d="M10 1.2 18 5.4v7.1c0 4.1-3.2 6.9-8 8.3-4.8-1.4-8-4.2-8-8.3V5.4L10 1.2Z" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M6.2 11.2h7.6M10 6.6v9.2" stroke="currentColor" stroke-width="1.1" opacity=".75"/>
+          <circle cx="10" cy="11.2" r="1.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="sys-name">联合战术演训系统<em>JOINT TACTICAL SIMULATION SYSTEM</em></span>
+    </div>
+
+    <div class="sys-meta">
+      <span class="sys-cell"><i>SCENARIO</i><b id="sysScenario">遭遇战</b></span>
+      <span class="sys-cell"><i>TURN</i><b id="sysTurn">01</b></span>
+      <span class="sys-cell"><i>STATUS</i><b id="sysSide" class="side-blue">蓝方行动</b></span>
+      <span class="sys-force">
+        <span class="fm blue"><i>BLU</i><span class="fm-track"><s id="sysBlueBar"></s></span><b id="sysBlue">0</b></span>
+        <span class="fm red"><i>RED</i><span class="fm-track"><s id="sysRedBar"></s></span><b id="sysRed">0</b></span>
+      </span>
+      <span class="sys-cell"><i>LOCAL</i><b id="sysClock">--:--:--</b></span>
+    </div>
+
+    <div class="sys-right">
+      <span class="exercise-tag">演训专用 · EXERCISE ONLY</span>
+      <span class="sys-link"><i></i>本地推演</span>
+    </div>
+  </header>
+
+  <!-- ================= 指挥栏 ================= -->
+  <div id="topbar">
+    <div class="pages" id="pages"><button data-page="edit">编辑器</button><button data-page="battle" class="on">作战推演</button><button data-page="wego">WE-GO 实时</button><button data-page="sandbox">沙盒</button></div>
+
+    <div class="cmd-sep"></div>
+
+    <div class="cmd-actions">
+      <button id="btnNew" class="cmd" title="新建想定"><i>＋</i>新建</button>
+      <button id="btnSave" class="cmd" title="保存战局"><i>▣</i>保存</button>
+      <button id="btnLoad" class="cmd" title="读取战局"><i>▤</i>读取</button>
+      <button id="btnDatabase" class="editor-only">📚资料库</button>
+    </div>
+
+    <div class="spacer"><div id="topContext" class="top-context"><b>作战推演</b><i>独立世界 · 手动存档</i></div></div>
+
+    <details class="kbd-pop">
+      <summary>⌨ 快捷键</summary>
+      <div class="kbd-hint">
+        <div><span class="kbd">WASD</span>视角平移</div>
+        <div><span class="kbd">Q</span><span class="kbd">E</span>旋转朝向</div>
+        <div><span class="kbd">空格</span>结束回合</div>
+        <div><span class="kbd">1-9</span>切换武器</div>
+        <div><span class="kbd">R</span>远程火力</div>
+        <div><span class="kbd">A</span>攻击移动</div>
+        <div><span class="kbd">G</span>放置（编辑器/沙盒）</div>
+        <div><span class="kbd">S</span>步兵姿态</div>
+        <div><span class="kbd">Esc</span>取消当前模式</div>
+      </div>
+    </details>
+
+    <button id="btnEnd" class="active" title="结束当前回合">结束回合</button>
+
+    <!-- 原有功能的真实入口：隐藏承载，由外壳搬进「设置」面板 -->
+    <div class="legacy-dock" hidden>
+      <button id="btnSide0ai" class="sm">蓝方：人类</button>
+      <button id="btnSide1ai" class="sm">红方：AI</button>
+      <button id="btnSandbox" class="sm">🧪 沙盒：关</button>
+      <button id="btnMapEd" class="editor-only">地图</button>
+      <button id="btnUnitEd" class="editor-only">棋子</button>
+      <button id="btnWpnLib" class="editor-only">武器库</button>
+    </div>
+  </div>
+
+  <!-- ================= 主工作区 ================= -->
+  <div id="main">
+    <div id="rail"></div>
+    <aside id="left"></aside>
+
+    <div id="stage">
+      <button class="ui-toggle-btn" id="btnToggleLeft" title="收起 / 展开左栏" onclick="toggleSidebar('left')">‹</button>
+      <button class="ui-toggle-btn" id="btnToggleRight" title="收起 / 展开右栏" onclick="toggleSidebar('right')">›</button>
+
+      <canvas id="cv3d" aria-hidden="true"></canvas>
+      <canvas id="cv"></canvas>
+
+      <div id="mapHud" aria-hidden="true">
+        <div class="hud hud-tl">
+          <div class="hud-k">AO // 作战地域</div>
+          <div class="hud-ao"><span id="hudAo">怀来盆地</span><span id="hudAoMeta">30×22</span></div>
+          <div class="hud-grid" id="hudGrid">GRID —</div>
+          <div class="hud-terr" id="hudTerr">悬停地图读取地形与高程</div>
+        </div>
+
+        <div class="hud hud-tr">
+          <div class="compass">
+            <svg viewBox="0 0 46 46" fill="none">
+              <circle cx="23" cy="23" r="20.5" stroke="currentColor" stroke-opacity=".28"/>
+              <circle cx="23" cy="23" r="15" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="2 3"/>
+              <path d="M23 4.5 27 23 23 41.5 19 23Z" fill="currentColor" fill-opacity=".14"/>
+              <path d="M23 4.5 27 23H23Z" fill="currentColor"/>
+              <path d="M23 41.5 19 23H23Z" fill="var(--bad)" fill-opacity=".75"/>
+              <circle cx="23" cy="23" r="1.4" fill="currentColor"/>
+            </svg>
+            <span class="c-n">N</span>
+          </div>
+          <div class="compass-meta"><b>000°</b><span>TRUE NORTH</span></div>
+        </div>
+
+        <div class="hud hud-bl">
+          <div class="hud-k">SCALE // 比例尺</div>
+          <div class="scalebar"><span class="sb-track" id="hudScaleBar" style="width:96px"></span><span class="sb-label" id="hudScaleLabel">500 m</span></div>
+        </div>
+
+        <div class="hud-frame"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div id="sideBanner">蓝方行动</div>
+      <div id="rangedHint">🎯 远程火力模式 — 点击地图任意格呼叫区域打击，按 Esc 取消</div>
+      <div id="engineerHint">🔨 工兵模式 — 点击目标执行行动，按 Esc 取消</div>
+      <div id="ewHint">📡 电子战模式 — 点击目标格执行干扰/侦察/欺骗，按 Esc 取消</div>
+      <div id="floatTools"></div>
+    </div>
+
+    <aside id="right"></aside>
+  </div>
+
+  <!-- ================= 状态栏 ================= -->
+  <div id="statusbar">
+    <span class="st-block"><i>GRID</i><b id="stCoord">—</b></span>
+    <span class="st-ticker"><i>OPS</i><span id="stTicker">系统就绪 · 等待指令</span></span>
+    <span class="st-right"><b id="stZoom">100%</b><em>ZOOM</em><span class="st-led">LOCAL</span></span>
+  </div>
+</div>
+
+<!-- 模态框容器，由 ui/modals-*.js 动态注入 -->
+
+<!-- ============ 核心层 ============ -->
+<script src="js/core/constants.js"></script>
+<script src="js/core/geometry.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/log.js"></script>
+<script src="js/core/modules.js"></script>
+<script src="js/core/data-weapons.js"></script>
+<script src="js/core/data-units.js"></script>
+<script src="js/core/data-platforms.js"></script>
+<script src="js/core/data-guns.js"></script>
+<script src="js/core/data-rounds.js"></script>
+<script src="js/core/data-attachments.js"></script>
+<script src="js/core/data-packages.js"></script>
+<script src="js/core/data-cep.js"></script>
+<script src="js/core/data-range-true.js"></script>
+<script src="js/core/formations.js"></script>
+
+<!-- ============ 业务系统层 ============ -->
+<script src="js/systems/terrain.js"></script>
+<script src="js/systems/visibility.js"></script>
+    <script src="js/systems/elevation.js"></script>   <!-- DEM 高程 / 3D 视线 / 坡度 / 遮蔽（须在 visibility 之后） -->
+    <script src="data/terrain/huailai.js"></script>   <!-- 90m SRTM 裁窗：怀来盆地 10km×10km（换地形只改这一行：juyongguan / zhangjiakou / beijing_plain） -->
+    <script>if (window.DEM_DATA) MTSE_ELEV.install(window.DEM_DATA);</script>
+    <script src="js/render/terrain-texture.js"></script>   <!-- 地面贴图层（晕渲/卫星） -->
+    <script src="data/terrain/huailai_sat.js"></script>   <!-- Esri World Imagery z15，132 张瓦片，2 MB -->
+    <script>if (window.SAT_DATA) MTSE_TEX.loadTiles(window.SAT_DATA);</script>
+<!-- ============ 核心机制层（无全局依赖，可平移 C++ / Web Worker） ============ -->
+<script src="js/kernel/types.js"></script>
+<script src="js/kernel/flags.js"></script>
+<script src="js/kernel/flags-registry.js"></script>
+<script src="js/kernel/hexgeo.js"></script>
+<script src="js/kernel/armor.js"></script>
+<script src="js/kernel/los.js"></script>
+<script src="js/kernel/mechanics.js"></script>   <!-- 可选扩展机制（纯函数，主线程/Worker 共用） -->
+<script src="js/kernel/pathfind.js"></script>
+<script src="js/kernel/movecost.js"></script>
+<script src="js/kernel/gunnery.js"></script>
+<script src="js/kernel/spotting.js"></script>
+<script src="js/kernel/missile.js"></script>
+<script src="js/kernel/area-fire.js"></script>
+<script src="js/kernel/engineer.js"></script>
+<script src="js/kernel/terrain.js"></script>
+<script src="js/kernel/ballistics.js"></script>
+<script src="js/kernel/elevation.js"></script>
+<script src="js/kernel/worker-client.js"></script>   <!-- 可动内核 Web Worker 客户端（异步 + 主线程回退） -->
+<!-- ============ 接线层（唯一允许读 G 的适配文件） ============ -->
+<script src="js/adapters/game.js"></script>
+<script src="js/adapters/mtse-host.js"></script>
+<script src="js/systems/ballistics.js"></script>   <!-- 弹道/装甲物理（纯函数） -->
+    <script src="js/systems/combat.js"></script>
+<script src="js/systems/movement.js"></script>
+<script src="js/systems/area-fire.js"></script>
+<script src="js/systems/engineer.js"></script>
+
+<script src="js/systems/missiles.js"></script>
+
+<!-- ============ 渲染层 ============ -->
+<script src="js/render/canvas.js"></script>
+<script src="js/render/terrain-layer.js"></script>
+<script src="js/render/unit-layer.js"></script>
+<script src="js/render/effects.js"></script>
+<script src="js/render/overlays.js"></script>
+<script src="js/render/objectives.js"></script>
+<script src="js/render/draw.js"></script>
+
+<!-- ============ AI 层 ============ -->
+<script src="js/ai/prefs.js"></script>
+<script src="js/ai/tactics.js"></script>
+<script src="js/ai/battlegroups.js"></script>
+<script src="js/ai/speed.js"></script>
+<script src="js/ai/watchdog.js"></script>
+
+<!-- ============ UI 层 ============ -->
+<script src="js/ui/sidebar-left.js"></script>
+<script src="js/ui/sidebar-right.js"></script>
+<script src="js/ui/victory-panel.js"></script>
+<script src="js/ui/ai-speed-panel.js"></script>
+<script src="js/ui/macro-panel.js"></script>
+<script src="js/ui/taskforce-panel.js"></script>
+<script src="js/ui/formation-panel.js"></script>
+<script src="js/ui/modals.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/shell.js"></script>
+<script src="js/ui/mechanics-panel.js"></script>
+<script src="js/ui/terrain-editor.js"></script>
+<script src="js/ui/c2-visuals.js"></script>
+
+
+<!-- ============ 输入层 ============ -->
+<script src="js/input/keyboard.js"></script>
+<script src="js/input/mouse.js"></script>
+<script src="js/input/selection.js"></script>
+
+<!-- ============ 游戏逻辑层 ============ -->
+<script src="js/game/victory.js"></script>
+<script src="js/game/init.js"></script>
+<script src="js/game/turn.js"></script>
+<script src="js/game/save.js"></script>
+<script src="js/game/wego.js"></script>
+<script src="js/systems/mechanics.js"></script>   <!-- 扩展机制运行时：烟幕/坦克部位/火炮/后勤/视野等 -->
+
+<!-- ============ Mod 层 ============ -->
+<script src="js/mod/api.js"></script>
+<script src="js/mod/loader.js"></script>
+
+<!-- ============ 核心：指挥 Agent（观察→检索→规划→校验→执行→留痕） ============ -->
+<script src="js/agent/agent.js"></script>
+
+<!-- ============ 启动（最后） ============ -->
+<script src="js/main.js"></script>
+<script src="js/ui/chrome.js"></script>
+
+<!-- ============ 可选 3D 战术视图（ES Module，不影响 2D） ============ -->
+<script src="js/render3d/bridge.js"></script>
+<script type="module" src="js/render3d/bootstrap.js"></script>
+</body>
+</html>

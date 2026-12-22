@@ -1,0 +1,427 @@
+/* ============================================================
+ * css/panels.css — 侧栏内容 / 数据控件 / 模态框
+ * ============================================================ */
+
+/* ---------- 面板容器 ---------- */
+.panel {
+  position: relative;
+  padding: 10px 0;
+  background: none !important;
+  border: 0;
+  border-bottom: 1px solid var(--line-0);
+}
+.panel:first-child { padding-top: 2px; }
+.panel:last-child { border-bottom: 0; }
+.panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  text-shadow: none;
+}
+.panel h3::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-1), transparent);
+}
+
+/* ---------- 键值行 ---------- */
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 10.5px;
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(29, 47, 57, .42);
+}
+.row:last-child { border-bottom: 0; }
+.row .k {
+  min-width: 0;
+  color: var(--fg-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .v {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--fg-1);
+  text-align: right;
+}
+
+/* ---------- 进度条 ---------- */
+.bar {
+  position: relative;
+  height: 4px;
+  margin: 4px 0;
+  overflow: hidden;
+  background: #071016;
+  border: 1px solid var(--line-0);
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  transition: width .3s ease;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ---------- 战场日志 ---------- */
+#logbox {
+  height: 120px;
+  padding: 2px 0;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.55;
+  background: #060d12;
+  border: 1px solid var(--line-0);
+}
+#logbox div {
+  padding: 2px 8px;
+  border-bottom: 1px solid rgba(29, 47, 57, .35);
+  border-left: 2px solid transparent;
+  word-break: break-word;
+}
+#logbox div:last-child { border-bottom: 0; }
+#logbox .lg-hit    { color: #f08a7e; border-left-color: var(--bad); background: rgba(224, 115, 103, .05); }
+#logbox .lg-ok     { color: var(--good); border-left-color: rgba(99, 201, 143, .55); }
+#logbox .lg-info   { color: var(--accent); border-left-color: rgba(98, 200, 212, .5); }
+#logbox .lg-ew     { color: var(--accent-2); border-left-color: rgba(224, 169, 86, .5); }
+#logbox .lg-sys    { color: var(--fg-dim); }
+#logbox .lg-aps    { color: var(--purple); border-left-color: rgba(185, 154, 214, .5); }
+#logbox .lg-ranged { color: #ffb067; border-left-color: var(--orange); }
+#logbox .lg-comm   { color: var(--blue); border-left-color: rgba(118, 185, 230, .5); }
+#logbox .lg-crypto { color: var(--orange); border-left-color: var(--orange); }
+
+/* ---------- 单位列表 ---------- */
+#unitlist {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--line-0);
+  background: #070f14;
+}
+.uItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  color: var(--fg-0);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid rgba(29, 47, 57, .35);
+  border-radius: 0;
+  cursor: pointer;
+}
+.uItem:last-child { border-bottom: 0; }
+.uItem:hover {
+  background: #0e1d25;
+  border-left-color: var(--line-2);
+}
+.uItem.sel {
+  background: rgba(98, 200, 212, .1);
+  border-left-color: var(--accent);
+  color: var(--fg-1);
+}
+.dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* ---------- 网格工具类 ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+
+/* ---------- 武器选择 ---------- */
+.wpnSelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px;
+  font-size: 10.5px;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+.wpnSelRow:hover {
+  background: #0e1d25;
+  border-left-color: var(--line-2);
+}
+.wpnSelRow input { flex: 0 0 auto; }
+.wpnSelRow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 姿态按钮 ---------- */
+.stanceRow { display: flex; gap: 3px; margin-top: 4px; }
+.stanceRow button { flex: 1; min-height: 24px; padding: 2px 3px; font-size: 10px; }
+
+/* ---------- 模态框：控制台窗口 ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 9, .74);
+  backdrop-filter: blur(5px);
+}
+.modal.on { display: flex; }
+.modalBox {
+  position: relative;
+  width: 92%;
+  max-width: 980px;
+  max-height: 88vh;
+  padding: 16px 18px 18px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #0c171e, #091218);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-1);
+  box-shadow: var(--shadow-2);
+}
+.modalBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), rgba(98, 200, 212, .1));
+}
+.modalBox::after {
+  content: "MTSE // SYSTEM DIALOG";
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .18em;
+  color: var(--fg-dim);
+  pointer-events: none;
+}
+.modalBox h2 {
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--fg-1);
+  border-bottom: 1px solid var(--line-1);
+}
+.modalBox h3 {
+  margin: 10px 0 5px;
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  color: var(--fg-mute);
+}
+
+/* ---------- 资料库 ---------- */
+.dbTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-1);
+}
+.dbTab {
+  padding: 4px 11px;
+  font-size: 10.5px;
+  color: var(--fg-mute);
+  background: #0a151b;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  cursor: pointer;
+}
+.dbTab:hover { color: var(--fg-0); border-color: var(--line-hi); }
+.dbTab.on {
+  color: #fff;
+  background: rgba(98, 200, 212, .16);
+  border-color: var(--accent);
+}
+.dbPane { display: none; }
+.dbPane.on { display: block; }
+
+.dbTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.dbTable th,
+.dbTable td {
+  padding: 4px 7px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-0);
+}
+.dbTable th {
+  position: sticky;
+  top: 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--fg-mute);
+  background: #0a151b;
+  border-bottom: 1px solid var(--line-1);
+}
+.dbTable tr:hover td { background: rgba(98, 200, 212, .04); }
+.dbSearch { display: flex; gap: 6px; margin-bottom: 9px; }
+
+/* ---------- 地图类型 / 尺寸卡片 ---------- */
+.mapTypeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mapTypeCard {
+  padding: 9px 8px;
+  text-align: center;
+  background: #081016;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  cursor: pointer;
+  transition: .15s;
+}
+.mapTypeCard:hover {
+  background: #0e1d25;
+  border-color: var(--line-hi);
+}
+.mapTypeCard.sel {
+  background: rgba(224, 169, 86, .1);
+  border-color: var(--accent-2);
+  box-shadow: inset 0 0 0 1px rgba(224, 169, 86, .25);
+}
+.mapTypeCard .mt-name {
+  margin-bottom: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.mapTypeCard .mt-icon {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 20px;
+  filter: saturate(.75);
+}
+.mapTypeCard .mt-desc {
+  font-size: 9px;
+  line-height: 1.35;
+  color: var(--fg-dim);
+}
+
+.mapSizeGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.mapSizeCard {
+  padding: 5px 8px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--fg-mute);
+  background: #081016;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  cursor: pointer;
+  transition: .15s;
+}
+.mapSizeCard:hover { color: var(--fg-0); border-color: var(--line-hi); }
+.mapSizeCard.sel {
+  color: #fff;
+  background: rgba(98, 200, 212, .16);
+  border-color: var(--accent);
+}
+
+/* ---------- 地形调色板 ---------- */
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 3px;
+}
+.tool {
+  padding: 4px;
+  font-size: 9.5px;
+  text-align: center;
+  color: #111;
+  text-shadow: 0 0 2px rgba(255, 255, 255, .5);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-1);
+  cursor: pointer;
+}
+.tool.sel {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
+}
+
+/* ---------- 模块关闭时的收缩 ---------- */
+/* #ewStatusPanel（电磁态势/密码破译进度）由核心侧构建，属于基础读数，
+   不随电子战 mod 一起消失；模块关闭时保留读数为 0，便于判断状态。 */
+body.mod-ew-off #ewConsole,
+body.mod-ew-off #ewHint,
+body.mod-ew-off #ftJam,
+body.mod-ew-off #ftEWRecon,
+body.mod-ew-off #ftDecoy,
+body.mod-ew-off #ftShield,
+body.mod-ew-off #ftARM,
+body.mod-ew-off #ftCounter,
+body.mod-ew-off #ftHack { display: none !important; }
+
+body.mod-radar-off #radarPanel { display: none !important; }
+
+body.mod-ew-off #lblOptEW { display: none !important; }
+
+/* ---------- 扩展机制页（js/ui/mechanics-panel.js） ---------- */
+.mech-group { margin: 8px 0 2px; }
+.mech-group-title {
+  margin: 0 0 3px;
+  color: var(--fg-mute);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.mech-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(29, 47, 57, .42);
+  cursor: pointer;
+}
+.mech-row:last-child { border-bottom: 0; }
+.mech-row input[type="checkbox"] {
+  width: auto;
+  margin: 2px 0 0;
+  accent-color: #3fb950;
+  flex: 0 0 auto;
+}
+.mech-label { flex: 1; min-width: 0; line-height: 1.4; }
+.mech-label b { display: block; color: var(--fg-1); font-size: 10.5px; font-weight: 500; }
+.mech-label i {
+  display: block;
+  margin-top: 1px;
+  color: var(--fg-dim);
+  font-size: 9px;
+  font-style: normal;
+  line-height: 1.45;
+}
+.mech-foot {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(29, 47, 57, .65);
+  color: var(--fg-dim);
+  font-size: 9px;
+}
+.mech-foot #mechStatus { line-height: 24px; }

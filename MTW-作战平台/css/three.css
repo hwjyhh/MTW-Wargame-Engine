@@ -1,0 +1,330 @@
+/* ============================================================
+ * css/three.css — 可选 3D 战术视图
+ * 2D Canvas 仍是默认；3D 只接管 #stage 的战场画面，侧栏/面板不动。
+ * ============================================================ */
+
+#cv3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+}
+
+body.mtse-3d #cv {
+  display: none;
+}
+
+body.mtse-3d #cv3d {
+  display: block;
+}
+
+#boxSel3d {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+  border: 1px solid rgba(240, 183, 47, .88);
+  background: rgba(240, 183, 47, .13);
+  box-shadow: 0 0 0 1px rgba(7, 21, 27, .55);
+}
+
+#hud3d {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(98, 200, 212, .24);
+  border-radius: 5px;
+  background: rgba(8, 18, 24, .82);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  #hud3d {
+    max-width: 190px;
+  }
+}
+
+body.mtse-3d #hud3d {
+  display: flex;
+}
+
+#hud3d button {
+  height: 22px;
+  padding: 0 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #8b949e;
+  background: #161f26;
+  border: 1px solid #2b3942;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+#hud3d button:hover {
+  color: #e6edf3;
+  border-color: #62c8d4;
+}
+
+#hud3d button.on {
+  color: #dff9ff;
+  background: #12343a;
+  border-color: #3f8f99;
+}
+
+#hud3d .hud-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: rgba(139, 148, 158, .22);
+}
+
+#info3d {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: none;
+  width: 206px;
+  padding: 7px 8px 8px;
+  border: 1px solid rgba(139, 148, 158, .24);
+  border-radius: 5px;
+  background: rgba(8, 18, 24, .86);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+}
+
+body.mtse-3d #info3d.show {
+  display: block;
+}
+
+.i3d-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.i3d-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b949e;
+}
+
+.i3d-name {
+  overflow: hidden;
+  color: #e6edf3;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.i3d-side {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #8b949e;
+  font-size: 9px;
+}
+
+.i3d-hp {
+  height: 4px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #202b33;
+}
+
+.i3d-hp > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #3fb950;
+  transition: width .18s linear, background .18s linear;
+}
+
+.i3d-meta {
+  color: #adbac7;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.i3d-sub {
+  margin-top: 2px;
+  color: #6e7b85;
+  font-size: 8.5px;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  #info3d {
+    width: 176px;
+    padding: 6px 7px;
+  }
+}
+
+#labels3d {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#path3d {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 5;
+  display: none;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 5px;
+  padding: 4px 5px 4px 8px;
+  border: 1px solid rgba(46, 230, 200, .42);
+  border-radius: 4px;
+  background: rgba(6, 20, 22, .9);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+body.mtse-3d #path3d.show {
+  display: flex;
+}
+
+#path3d .path3d-label {
+  color: #a9f5e8;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+#path3d .path3d-hint {
+  color: #6e8d8b;
+  font-size: 8.5px;
+}
+
+#path3d button {
+  height: 21px;
+  padding: 0 6px;
+  color: #dff9ff;
+  font-size: 9px;
+  font-weight: 700;
+  background: #123236;
+  border: 1px solid #2f7a78;
+  border-radius: 3px;
+}
+
+#path3d button:hover {
+  border-color: #2ee6c8;
+}
+
+#path3d button[data-path="clear"] {
+  color: #8b949e;
+  background: #161f26;
+  border-color: #2b3942;
+}
+
+.u3d-label {
+  position: absolute;
+  display: none;
+  transform: translate(-50%, -100%);
+  max-width: 96px;
+  padding: 2px 4px 3px;
+  border: 1px solid rgba(98, 200, 212, .22);
+  border-radius: 3px;
+  background: rgba(6, 15, 20, .78);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+  white-space: nowrap;
+}
+
+.u3d-name {
+  display: block;
+  overflow: hidden;
+  color: #d8e3eb;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+}
+
+.u3d-hp {
+  display: block;
+  height: 2px;
+  margin-top: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgba(139, 148, 158, .28);
+}
+
+.u3d-hp > b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #3fb950;
+}
+
+/* 3D 为空或不可用时，顶部按钮保持可见但禁用 */
+#view3dTop {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+#btnView3D {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  color: #8b949e;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+#btnView3D:hover {
+  color: #e6edf3;
+  border-color: #58a6ff;
+  background: #172333;
+}
+
+#btnView3D.on {
+  color: #fff;
+  background: linear-gradient(180deg, #166b73, #0f4f56);
+  border-color: #62c8d4;
+}
+
+#btnView3D:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+body[data-page="edit"] #view3dTop {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  #btnView3D {
+    padding: 0 5px;
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+}

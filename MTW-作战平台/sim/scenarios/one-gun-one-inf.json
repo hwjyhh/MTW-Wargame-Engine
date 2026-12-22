@@ -1,0 +1,15 @@
+{
+  "name": "one-gun-one-infantry",
+  "note": "对照场景：同一门炮打步兵班，用于验证目标体积修正",
+  "weather": "clear",
+  "duration": 300,
+  "dt": 1,
+  "sup": { "max": 20, "halfLife": 90 },
+  "units": [
+    { "id": "us1", "side": 0, "type": "us_m109a7", "c": 5, "r": 5 },
+    { "id": "ru1", "side": 1, "type": "ru_mot_rifle", "c": 15, "r": 5 }
+  ],
+  "fires": [
+    { "shooter": "us1", "target": "ru1", "weaponType": "howitzer", "interval": 10, "until": 299 }
+  ]
+}

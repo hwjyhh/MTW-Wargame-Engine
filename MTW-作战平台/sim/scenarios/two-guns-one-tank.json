@@ -1,0 +1,17 @@
+{
+  "name": "two-guns-one-tank",
+  "note": "演示：只改 JSON 就能改编成——两个炮位交替射击同一目标，观察压制累积是否更快",
+  "weather": "clear",
+  "duration": 300,
+  "dt": 1,
+  "sup": { "max": 20, "halfLife": 90 },
+  "units": [
+    { "id": "us1", "side": 0, "type": "us_m109a7", "c": 5, "r": 4 },
+    { "id": "us2", "side": 0, "type": "us_m109a7", "c": 5, "r": 6 },
+    { "id": "ru1", "side": 1, "type": "ru_t72m", "c": 15, "r": 5 }
+  ],
+  "fires": [
+    { "shooter": "us1", "target": "ru1", "weaponType": "howitzer", "interval": 10, "until": 299 },
+    { "shooter": "us2", "target": "ru1", "weaponType": "howitzer", "interval": 10, "until": 299 }
+  ]
+}
